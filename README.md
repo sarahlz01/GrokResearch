@@ -3,7 +3,8 @@
 To **Rehydrate** the dataset, run the following commands starting from project root (`./GrokResearch`).
 
 - Ensure that Python version is 3.11.5 or 3.11.6
-- From `./GrokResearch`: Create a `.env` and set up the environment variable as follows `TWITTERIO_API_KEY="YOUR_API_KEY"` & `HYDRA_FULL_ERROR=1`
+- In the project root `.env`, set `HYDRATE_PROVIDER=blipbird` and `BLIPBIRD_API_KEY` to use the paid X reader for search, thread context and tweet hydration. Charges depend on posts returned by each endpoint. Try a small thread selection first. A single tweet lookup batch supports up to 100 IDs, and unavailable posts can be omitted.
+- Without `HYDRATE_PROVIDER` the original `TWITTERIO_API_KEY` configuration still targets TwitterAPI.io, which has discontinued service.
 - From ./GrokResearch: `cd hydrate`
 - Set up virtual environment in `./GrokResearch/hydrate`: `python3 -m venv venv`
 - Activate/start the virtual environment: `source venv/bin/activate`
